@@ -1,9 +1,13 @@
 
-import type { DashboardData } from "../model/dashboard.model";
+import type {
+  DashboardData,
+  StationsResponse,
+} from "../model/dashboard.model";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL;
 
+// Reusable API function
 async function fetchAPI<T>(endpoint: string): Promise<T> {
   const response = await fetch(`${API_URL}${endpoint}`);
 
@@ -14,28 +18,20 @@ async function fetchAPI<T>(endpoint: string): Promise<T> {
   return response.json();
 }
 
+// Dashboard API
 export async function getDashboardData(): Promise<DashboardData> {
-  const [
-    stations,
-    population,
-    demandSummary,
-    hourly,
-  ] = await Promise.all([
-    fetchAPI<{ total: number }>("/api/stations"),
-
-    fetchAPI<{ total_population: number }>(
-      "/api/population/summary"
-    ),
-
-    fetchAPI<{
-      total_sessions: number;
-      total_energy_kwh: number;
-    }>("/api/demand/summary"),
-
-    fetchAPI<{ data: DashboardData["hourlyDemand"] }>(
-      "/api/demand/hourly?limit=168"
-    ),
-  ]);
+  const [stations, population, demandSummary, hourly] =
+    await Promise.all([
+      fetchAPI<{ total: number }>("/api/stations"),
+      fetchAPI<{ total_population: number }>("/api/population/summary"),
+      fetchAPI<{
+        total_sessions: number;
+        total_energy_kwh: number;
+      }>("/api/demand/summary"),
+      fetchAPI<{ data: DashboardData["hourlyDemand"] }>(
+        "/api/demand/hourly?limit=168"
+      ),
+    ]);
 
   return {
     stations: stations.total,
@@ -44,4 +40,9 @@ export async function getDashboardData(): Promise<DashboardData> {
     energy: demandSummary.total_energy_kwh,
     hourlyDemand: hourly.data,
   };
+}
+
+// EV Stations API
+export async function getStations(): Promise<StationsResponse> {
+  return fetchAPI<StationsResponse>("/api/stations");
 }

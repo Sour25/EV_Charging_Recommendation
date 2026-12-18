@@ -15,3 +15,31 @@ export interface DashboardData {
   energy: number;
   hourlyDemand: DemandRecord[];
 }
+
+// EV Station types
+export interface StationProperties {
+  "Location Name": string;
+  "Plug Types": string;
+  "Operation Time": string;
+  Latitude: number;
+  Longitude: number;
+}
+
+export interface StationFeature {
+  type: "Feature";
+  properties: StationProperties;
+  geometry: {
+    type: "Point";
+    coordinates: [number, number];
+  };
+}
+
+export interface StationGeoJSON {
+  type: "FeatureCollection";
+  features: StationFeature[];
+}
+
+export interface StationsResponse {
+  total: number;
+  data: StationGeoJSON;
+}
