@@ -2,6 +2,8 @@
 import type {
   DashboardData,
   StationsResponse,
+  DemandRecord,
+  HourlyDemandResponse,
 } from "../model/dashboard.model";
 
 const API_URL =
@@ -45,4 +47,16 @@ export async function getDashboardData(): Promise<DashboardData> {
 // EV Stations API
 export async function getStations(): Promise<StationsResponse> {
   return fetchAPI<StationsResponse>("/api/stations");
+}
+
+// Demand API
+
+export async function getHourlyDemand(
+  limit = 168
+): Promise<DemandRecord[]> {
+  const response = await fetchAPI<HourlyDemandResponse>(
+    `/api/demand/hourly?limit=${limit}`
+  );
+
+  return response.data;
 }

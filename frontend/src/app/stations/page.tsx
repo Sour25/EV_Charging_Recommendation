@@ -123,9 +123,6 @@ export default function StationsPage() {
               </h2>
             </div>
 
-            <div className="rounded-xl bg-teal-100 p-3 text-teal-600">
-              <MapPin size={23} />
-            </div>
           </div>
 
           <p className="mt-4 text-xs text-slate-500">
@@ -146,9 +143,6 @@ export default function StationsPage() {
               </h2>
             </div>
 
-            <div className="rounded-xl bg-indigo-100 p-3 text-indigo-600">
-              <Plug size={23} />
-            </div>
           </div>
 
           <p className="mt-4 text-xs text-slate-500">
@@ -169,9 +163,6 @@ export default function StationsPage() {
               </h2>
             </div>
 
-            <div className="rounded-xl bg-orange-100 p-3 text-orange-600">
-              <Clock size={23} />
-            </div>
           </div>
 
           <p className="mt-4 text-xs text-slate-500">
