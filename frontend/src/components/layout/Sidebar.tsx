@@ -1,5 +1,9 @@
 
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import {
   LayoutDashboard,
   MapPin,
@@ -20,8 +24,11 @@ const navigation = [
 ];
 
 export default function Sidebar() {
+  const pathname = usePathname();
+
   return (
     <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col bg-[#101D32] text-white lg:flex">
+
       {/* Logo */}
       <div className="flex h-20 items-center gap-3 border-b border-slate-700 px-6">
         <div className="rounded-lg bg-teal-500 p-2">
@@ -43,7 +50,10 @@ export default function Sidebar() {
         <nav className="space-y-2">
           {navigation.map((item) => {
             const Icon = item.icon;
-            const active = item.href === "/dashboard";
+
+            const active =
+              pathname === item.href ||
+              pathname.startsWith(`${item.href}/`);
 
             return (
               <Link
@@ -68,6 +78,7 @@ export default function Sidebar() {
         <p className="text-xs text-slate-400">
           EV Charging Analytics
         </p>
+
         <p className="mt-1 text-sm font-medium">
           Cambodia Infrastructure
         </p>

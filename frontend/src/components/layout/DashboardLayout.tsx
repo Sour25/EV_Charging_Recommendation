@@ -3,15 +3,13 @@ import type { ReactNode } from "react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 
-interface DashboardLayoutProps {
-  children: ReactNode;
-}
-
 export default function DashboardLayout({
   children,
-}: DashboardLayoutProps) {
+}: {
+  children: ReactNode;
+}) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50">
       <Sidebar />
 
       <main className="min-h-screen lg:ml-64">

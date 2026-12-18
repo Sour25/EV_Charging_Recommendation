@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from "react";
 
-import DashboardLayout from "../../components/layout/DashboardLayout";
 import StatCard from "../../components/StatCard";
 import DemandChart from "../../components/DemandChart";
 
@@ -44,9 +43,7 @@ export default function DashboardPage() {
   }, []);
 
   return (
-    <DashboardLayout>
-
-      {/* Welcome */}
+    <div className="space-y-7">
       <section>
         <h1 className="text-2xl font-bold text-slate-900">
           Welcome to EV Insight
@@ -125,7 +122,6 @@ export default function DashboardPage() {
       <footer className="border-t border-slate-200 pt-5 text-center text-xs text-slate-400">
         Cambodia EV Charging Recommendation System
       </footer>
-
-    </DashboardLayout>
+    </div>
   );
 }
