@@ -28,3 +28,16 @@ def get_population_data(
             status_code=500,
             detail=str(e)
         )
+
+@router.get("/summary")
+def get_population_summary():
+    try:
+        df = get_population()
+
+        return {
+            "total_population": int(df["pop"].sum()),
+            "total_grid_cells": len(df)
+        }
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
