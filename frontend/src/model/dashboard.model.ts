@@ -43,3 +43,18 @@ export interface StationsResponse {
   total: number;
   data: StationGeoJSON;
 }
+
+// One hourly demand record
+export interface DemandRecord {
+  timestamp: string;
+  sessions: number;
+  kwh: number;
+  hour: number;
+  day_of_week: number;
+  month: number;
+}
+
+// API response
+export interface HourlyDemandResponse {
+  data: DemandRecord[];
+}
