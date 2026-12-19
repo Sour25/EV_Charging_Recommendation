@@ -9,13 +9,12 @@ router = APIRouter()
 
 
 class PredictionRequest(BaseModel):
-    model: Literal["svr", "rf"]
+    model: Literal["svr", "rf", "ann"]
     features: dict[str, float]
 
 
 @router.post("/")
 def predict(request: PredictionRequest):
-
     try:
         result = predict_demand(
             model_name=request.model,
@@ -27,6 +26,12 @@ def predict(request: PredictionRequest):
     except ValueError as e:
         raise HTTPException(
             status_code=400,
+            detail=str(e)
+        )
+
+    except FileNotFoundError as e:
+        raise HTTPException(
+            status_code=500,
             detail=str(e)
         )
 
