@@ -16,15 +16,6 @@ export default function Header() {
           <Menu size={23} />
         </button>
 
-        <div>
-          <h2 className="text-lg font-bold">
-            Dashboard Overview
-          </h2>
-
-          <p className="hidden text-xs text-slate-500 sm:block">
-            Cambodia EV Charging Infrastructure
-          </p>
-        </div>
       </div>
 
       <div className="flex items-center gap-4">
