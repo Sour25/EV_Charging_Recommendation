@@ -58,3 +58,9 @@ export interface DemandRecord {
 export interface HourlyDemandResponse {
   data: DemandRecord[];
 }
+
+// Population Analytics
+export interface PopulationSummaryResponse {
+  total_population: number;
+  total_grid_cells: number;
+}

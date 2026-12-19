@@ -4,6 +4,7 @@ import type {
   StationsResponse,
   DemandRecord,
   HourlyDemandResponse,
+  PopulationSummaryResponse,
 } from "../model/dashboard.model";
 
 const API_URL =
@@ -59,4 +60,10 @@ export async function getHourlyDemand(
   );
 
   return response.data;
+}
+
+export async function getPopulationSummary(): Promise<PopulationSummaryResponse> {
+  return fetchAPI<PopulationSummaryResponse>(
+    "/api/population/summary"
+  );
 }
