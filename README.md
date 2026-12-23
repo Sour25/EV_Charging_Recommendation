@@ -329,4 +329,4 @@ providers whose resources supported the development of this project.
 ------------------------------------------------------------------------
 
 **Project:**  EV Charging Demand Prediction and Station Location Recommendation in Cambodia
-**Course:** Machine Learning\
+**Course:** Machine Learning
