@@ -16,8 +16,6 @@ env/
 .env.*
 
 # Model files (avoid uploading large trained models)
-*.pkl
-*.keras
 *.h5
 
 # IDE
