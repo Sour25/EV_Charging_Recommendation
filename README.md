@@ -120,17 +120,31 @@ analysis.
 
 ### Dataset Sources
 
--   **ACN-Data:** https://ev.caltech.edu/dataset
--   **Global Human Settlement Layer (GHSL):**
-    https://human-settlement.emergency.copernicus.eu/
--   **OpenStreetMap:** https://www.openstreetmap.org/
+- **ACN-Data (EV Charging Sessions):**  
+  https://ev.caltech.edu/dataset
 
-Include the Cambodia EV charging station dataset and processed datasets
-in the repository when their licenses and file sizes permit. Otherwise,
-provide the original source and clear instructions for obtaining them.
+- **Global Human Settlement Layer (GHSL):**  
+  https://human-settlement.emergency.copernicus.eu/
 
-Make sure all required datasets are available before running the
-notebooks or application.
+- **OpenStreetMap (OSM):**  
+  https://www.openstreetmap.org/
+
+- **Cambodia EV Charging Stations (2025):**  
+  [Insert the original dataset download/source link]
+
+### Processed Datasets
+
+The project also uses processed datasets generated during preprocessing and GIS analysis. These include:
+
+- Hourly EV charging demand data
+- Cleaned Cambodia EV charging station data
+- Processed population grid data
+- Processed road and POI data
+- Model training and testing datasets
+
+Processed datasets are included in the repository when licensing and file-size restrictions permit. Otherwise, follow the instructions to download the original datasets and generate the processed files.
+
+**Important:** Make sure all required datasets are available before running the notebooks or application.
 
 ## 7. Installation and Setup
 
